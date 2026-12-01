@@ -40,7 +40,7 @@ export default function ContentBlockBlogPreview({
           ))}
         </div>
         <div className="w-full text-center mt-8 mb-20">
-          <CleverButton to={"blog"}> {buttonText}</CleverButton>
+          <CleverButton to={`/${locale}/blog`}> {buttonText}</CleverButton>
         </div>
       </div>
     </LanguageFence>
