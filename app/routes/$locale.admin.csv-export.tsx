@@ -47,7 +47,7 @@ export default function Component({ actionData }: Route.ComponentProps) {
           <label className="flex flex-col gap-2">
             <span>Download-Passwort</span>
             <input
-              className="p-2 rounded-sm border border-slate-400 active:border-vsp-500"
+              className="p-2 rounded-xs border border-slate-400 active:border-vsp-500"
               name="pw"
               type="password"
             />

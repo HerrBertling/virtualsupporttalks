@@ -123,7 +123,7 @@ Deployed to Netlify:
 
 - **Tailwind CSS**: Primary styling framework
 - **Typography plugin**: `@tailwindcss/typography` for rich text
-- Config: `tailwind.config.js`
+- Config: CSS-based (`@theme`, `@utility`) in `app/styles/app.css`, built by `@tailwindcss/vite`
 - Global styles: `app/styles/app.css`
 
 ## Key Files

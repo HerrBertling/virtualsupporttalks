@@ -307,7 +307,7 @@ export default function SpeakingTimeContent({
 
       <div className="relative">
         {state.state === "loading" && (
-          <div className="absolute inset-0 z-50 flex items-start justify-center bg-white bg-opacity-50">
+          <div className="absolute inset-0 z-50 flex items-start justify-center bg-white/50">
             <div className="mt-8">
               <Spinner />
             </div>

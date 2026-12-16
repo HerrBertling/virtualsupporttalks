@@ -6,8 +6,8 @@ export default function FadeIn({ children }: { children: React.ReactNode }) {
   return (
     <div
       ref={ref}
-      className={`translate-y-10 scale-95 opacity-0 transition-all duration-300 ${
-        isIntersecting && "transform-none opacity-100"
+      className={`transition-all duration-300 ${
+        isIntersecting ? "opacity-100" : "translate-y-10 scale-95 opacity-0"
       }`}
     >
       {children}

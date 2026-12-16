@@ -138,7 +138,7 @@ function Languages({ languages }: LanguagesProps) {
         {uniqueLanguages.map((lang) => (
           <span
             key={lang}
-            className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] leading-tight text-slate-600"
+            className="rounded-sm bg-slate-100 px-1.5 py-0.5 text-[10px] leading-tight text-slate-600"
           >
             {t(`languageTags.${lang}`, { defaultValue: lang })}
           </span>
@@ -227,7 +227,7 @@ function ContactButton({ href, type, label }: ContactButtonProps) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex w-full flex-grow items-center justify-center rounded-full border-2 border-vsp-400 py-2 text-sm text-slate-600 no-underline transition-colors duration-200 hover:border-vsp-700 hover:bg-vsp-100 hover:text-vsp-900 focus:border-vsp-700 focus:bg-vsp-100 focus:text-vsp-900 active:border-vsp-700 active:bg-vsp-100 active:text-vsp-900"
+      className="flex w-full grow items-center justify-center rounded-full border-2 border-vsp-400 py-2 text-sm text-slate-600 no-underline transition-colors duration-200 hover:border-vsp-700 hover:bg-vsp-100 hover:text-vsp-900 focus:border-vsp-700 focus:bg-vsp-100 focus:text-vsp-900 active:border-vsp-700 active:bg-vsp-100 active:text-vsp-900"
       onClick={() => trackCoachClick({ type, coachName: coachName || "Unknown" })}
     >
       {icons[type]}

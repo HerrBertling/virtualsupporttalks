@@ -51,7 +51,7 @@ export default function ContentBlockImageCollection({
 
   return (
     <div
-      className={`mx-auto grid max-w-7xl grid-cols-1 gap-4 p-4 md:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:gap-12${
+      className={`mx-auto grid max-w-7xl grid-cols-1 gap-4 p-4 md:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:gap-12 ${
         withPaddingTop && "pt-20"
       }`}
     >
