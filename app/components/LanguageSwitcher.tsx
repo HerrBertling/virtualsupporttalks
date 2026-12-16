@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import type { LOCALE_CODE } from "types/contentful";
 import { useOnClickOutside } from "usehooks-ts";
 import { availableLocales } from "~/utils/locales";
+import type { LOCALE_CODE } from "../../types/contentful";
 import GlobeAltIcon from "./icons/GlobeAltIcon";
 
 export default function LanguageSwitcher({ lang: currentLang }: { lang: LOCALE_CODE }) {

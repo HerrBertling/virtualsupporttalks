@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import type { INavigationItem, LOCALE_CODE } from "types/contentful";
+import type { INavigationItem, LOCALE_CODE } from "../../../types/contentful";
 import LayoutFooter from "./Footer";
 import LayoutHeader from "./Header";
 
