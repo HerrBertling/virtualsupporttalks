@@ -49,7 +49,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "cf-content-types-generator": "^3.0.1",
-    "contentful-management": "^11.76.0",
+    "contentful-management": "^12.21.1",
     "dotenv": "^18.0.10",
     "postcss": "^8.5.35",
     "typescript": "^7.0.2",

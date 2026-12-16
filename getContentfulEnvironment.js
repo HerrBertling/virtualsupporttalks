@@ -1,10 +1,13 @@
-const contentfulManagement = require("contentful-management");
-require("dotenv").config();
+import { createClient } from "contentful-management";
+import "dotenv/config";
 
-module.exports = () => {
-  const contentfulClient = contentfulManagement.createClient({
-    accessToken: process.env.CONTENTFUL_MANAGEMENT_API_ACCESS_TOKEN,
-  });
+export default () => {
+  // contentful-management 12 defaults to the plain client; this helper returns
+  // an environment object, which only the legacy (nested) client provides.
+  const contentfulClient = createClient(
+    { accessToken: process.env.CONTENTFUL_MANAGEMENT_API_ACCESS_TOKEN },
+    { type: "legacy" }
+  );
 
   return contentfulClient
     .getSpace(process.env.CONTENTFUL_SPACE)
