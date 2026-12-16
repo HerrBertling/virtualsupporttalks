@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "react-router build",
+    "check:server": "node --no-experimental-detect-module --no-experimental-require-module scripts/check-server-load.js",
     "dev": "react-router dev",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
