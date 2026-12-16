@@ -1,4 +1,4 @@
-import contentful from "contentful";
+import { createClient } from "contentful";
 import type {
   LOCALE_CODE,
   TypeBlogpostSkeleton,
@@ -14,7 +14,7 @@ import type {
 } from "../../types/contentful";
 import { availableLocales } from "./locales";
 
-let _client: ReturnType<typeof contentful.createClient> | null = null;
+let _client: ReturnType<typeof createClient> | null = null;
 
 const getContentfulClient = () => {
   if (_client) return _client;
@@ -27,7 +27,7 @@ const getContentfulClient = () => {
     throw new Error("Contentful access token environment variable is not set");
   }
   try {
-    _client = contentful.createClient({
+    _client = createClient({
       space,
       accessToken,
     });
