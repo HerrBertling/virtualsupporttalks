@@ -41,7 +41,7 @@
     "usehooks-ts": "^3.1.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.3.0",
+    "@biomejs/biome": "2.6.11",
     "@netlify/vite-plugin-react-router": "^4.0.1",
     "@react-router/dev": "^8.5.4",
     "@react-router/fs-routes": "^8.5.4",
