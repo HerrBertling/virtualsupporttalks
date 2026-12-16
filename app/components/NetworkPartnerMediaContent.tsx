@@ -20,7 +20,7 @@ type NetworkPartnerMediaProps = {
   locale: LOCALE_CODE;
 };
 
-export default function networkPartnerMedia({
+export default function NetworkPartnerMediaContent({
   navItems,
   locale,
   network,

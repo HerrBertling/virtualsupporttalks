@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { INavigationItem, LOCALE_CODE } from "types/contentful";
+import type { INavigationItem, LOCALE_CODE } from "../../../types/contentful";
 import LanguageSwitcher from "../LanguageSwitcher";
 import NavItem from "./NavItem";
 
