@@ -5,4 +5,10 @@ import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
   plugins: [reactRouter(), netlifyPlugin(), tsconfigPaths()],
+  ssr: {
+    // This package ships ESM syntax in a .js file without "type": "module".
+    // Node then loads it as CommonJS and the named import fails at startup.
+    // Bundling it avoids the problem.
+    noExternal: ["@contentful/rich-text-react-renderer"],
+  },
 });
