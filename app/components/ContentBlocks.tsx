@@ -25,10 +25,13 @@ import ContentBlockFullSizeImageBg from "./ContentBlocks/FullSizeImageBg";
 import GenericContent from "./ContentBlocks/GenericContent";
 import ContentBlockHeader from "./ContentBlocks/Header";
 import ContentBlockImageBg from "./ContentBlocks/ImageBg";
+import InfoBox from "./ContentBlocks/InfoBox";
 import MutAtlasKarte from "./ContentBlocks/MutAtlasKarte";
+import type { InfoBoxFields, TimedContentFields } from "./ContentBlocks/pendingTypes";
 import ContentBlockTeamSection from "./ContentBlocks/TeamSection";
 import Testimonial from "./ContentBlocks/Testimonial";
 import Testimonials from "./ContentBlocks/Testimonials";
+import TimedContent from "./ContentBlocks/TimedContent";
 import TrackingGa from "./ContentBlocks/TrackingGA";
 import ContentBlockTwoImages from "./ContentBlocks/TwoImages";
 import VideoPlayer from "./ContentBlocks/VideoPlayer";
@@ -48,8 +51,27 @@ type ContentBlockProps = {
   locale: LOCALE_CODE;
 };
 
-function renderBlock(item: ContentItem, index: number, locale: LOCALE_CODE) {
-  const id = item.sys.contentType.sys.id;
+/**
+ * Renders a list of blocks. Used for the page itself and for blocks that wrap
+ * other blocks (timedContent). Entries that did not resolve are skipped.
+ *
+ * `isFirst` says whether the list starts at the top of the page. Some blocks add
+ * top padding then, to clear the fixed navigation.
+ */
+function renderBlocks(
+  items: readonly (ContentItem | undefined)[],
+  locale: LOCALE_CODE,
+  isFirst: boolean
+) {
+  return items
+    .filter((item): item is ContentItem => item !== undefined)
+    .map((item, index) => renderBlock(item, locale, isFirst && index === 0));
+}
+
+function renderBlock(item: ContentItem, locale: LOCALE_CODE, isFirst: boolean) {
+  // TODO(contentful): drop the `: string` once `infoBox` and `timedContent` are in
+  // the generated types. It lets the switch accept IDs the types do not know yet.
+  const id: string = item.sys.contentType.sys.id;
 
   switch (id) {
     case "headerBlock": {
@@ -105,7 +127,7 @@ function renderBlock(item: ContentItem, index: number, locale: LOCALE_CODE) {
           buttonUrl={buttonUrl}
           buttonText={buttonText}
           withCharityBanner={withCharityBanner}
-          withPaddingTop={index === 0}
+          withPaddingTop={isFirst}
         >
           {content && <ContentfulRichText content={content} />}
         </ContentBlockImageBg>
@@ -152,7 +174,7 @@ function renderBlock(item: ContentItem, index: number, locale: LOCALE_CODE) {
           key={item.sys.id}
           images={images}
           internalTitle={internalTitle}
-          withPaddingTop={index === 0}
+          withPaddingTop={isFirst}
         />
       );
     }
@@ -207,6 +229,24 @@ function renderBlock(item: ContentItem, index: number, locale: LOCALE_CODE) {
       >;
       return <Testimonials key={item.sys.id} title={title} testimonials={testimonials} />;
     }
+    // TODO(contentful): `infoBox` and `timedContent` use hand-written types from
+    // ./ContentBlocks/pendingTypes until the codegen has run for them.
+    case "infoBox": {
+      const fields = item.fields as InfoBoxFields;
+      return <InfoBox key={item.sys.id} {...fields} />;
+    }
+    case "timedContent": {
+      const { content, ...window } = item.fields as TimedContentFields & {
+        content?: (ContentItem | undefined)[];
+      };
+      // A wrapper is never "first on the page", even at index 0: its children sit
+      // inside the page flow, so they get no navigation padding.
+      return (
+        <TimedContent key={item.sys.id} {...window}>
+          {content && renderBlocks(content, locale, false)}
+        </TimedContent>
+      );
+    }
     case "coachList":
       return null;
     default: {
@@ -221,11 +261,5 @@ function renderBlock(item: ContentItem, index: number, locale: LOCALE_CODE) {
 export default function ContentBlocks({ content, locale }: ContentBlockProps) {
   if (!content) return null;
 
-  return (
-    <div>
-      {(content as (ContentItem | undefined)[])
-        .filter((item): item is ContentItem => item !== undefined)
-        .map((item, index) => renderBlock(item, index, locale))}
-    </div>
-  );
+  return <div>{renderBlocks(content as (ContentItem | undefined)[], locale, true)}</div>;
 }
