@@ -257,12 +257,18 @@ function renderBlock(item: ContentItem, locale: LOCALE_CODE, isFirst: boolean) {
     }
     case "coachList":
       return null;
-    default: {
+    case "genericContent": {
       const { content } = item.fields as Resolved<
         Entry<TypeGenericContentSkeleton, "WITHOUT_UNRESOLVABLE_LINKS">
       >;
       return content ? <GenericContent key={item.sys.id} content={content} /> : null;
     }
+    default:
+      // A block type this code does not know yet, for example one an editor added in
+      // Contentful before the code that renders it was deployed. Skip it instead of
+      // guessing its shape: treating it as generic content crashed the whole page.
+      console.warn(`Skipping unknown content block type "${id}" (entry ${item.sys.id})`);
+      return null;
   }
 }
 
