@@ -1,8 +1,11 @@
+import type { Entry } from "contentful";
 import type { ReactNode } from "react";
 import { isWithinWindow } from "~/utils/timeWindow";
-import type { TimedContentFields } from "./pendingTypes";
+import type { TypeTimedContentSkeleton } from "../../../types/contentful";
 
-type TimedContentProps = TimedContentFields & {
+type TimedContentFields = Entry<TypeTimedContentSkeleton, "WITHOUT_UNRESOLVABLE_LINKS">["fields"];
+
+type TimedContentProps = Pick<TimedContentFields, "startAt" | "endAt"> & {
   children: ReactNode;
 };
 

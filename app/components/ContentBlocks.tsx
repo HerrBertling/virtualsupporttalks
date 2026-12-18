@@ -9,11 +9,13 @@ import type {
   TypeGenericContentSkeleton,
   TypeHeaderBlockSkeleton,
   TypeImageCollectionSkeleton,
+  TypeInfoBoxSkeleton,
   TypeMutAtlasKarteSkeleton,
   TypePageSkeleton,
   TypeTeamSectionSkeleton,
   TypeTestimonialSectionSkeleton,
   TypeTestimonialsSkeleton,
+  TypeTimedContentSkeleton,
   TypeTrackingGaSkeleton,
   TypeTwoImagesSkeleton,
   TypeVideoPlayerSkeleton,
@@ -27,7 +29,6 @@ import ContentBlockHeader from "./ContentBlocks/Header";
 import ContentBlockImageBg from "./ContentBlocks/ImageBg";
 import InfoBox from "./ContentBlocks/InfoBox";
 import MutAtlasKarte from "./ContentBlocks/MutAtlasKarte";
-import type { InfoBoxFields, TimedContentFields } from "./ContentBlocks/pendingTypes";
 import ContentBlockTeamSection from "./ContentBlocks/TeamSection";
 import Testimonial from "./ContentBlocks/Testimonial";
 import Testimonials from "./ContentBlocks/Testimonials";
@@ -69,9 +70,7 @@ function renderBlocks(
 }
 
 function renderBlock(item: ContentItem, locale: LOCALE_CODE, isFirst: boolean) {
-  // TODO(contentful): drop the `: string` once `infoBox` and `timedContent` are in
-  // the generated types. It lets the switch accept IDs the types do not know yet.
-  const id: string = item.sys.contentType.sys.id;
+  const id = item.sys.contentType.sys.id;
 
   switch (id) {
     case "headerBlock": {
@@ -229,20 +228,29 @@ function renderBlock(item: ContentItem, locale: LOCALE_CODE, isFirst: boolean) {
       >;
       return <Testimonials key={item.sys.id} title={title} testimonials={testimonials} />;
     }
-    // TODO(contentful): `infoBox` and `timedContent` use hand-written types from
-    // ./ContentBlocks/pendingTypes until the codegen has run for them.
     case "infoBox": {
-      const fields = item.fields as InfoBoxFields;
-      return <InfoBox key={item.sys.id} {...fields} />;
+      const { variant, title, content, buttonText, buttonUrl } = item.fields as Resolved<
+        Entry<TypeInfoBoxSkeleton, "WITHOUT_UNRESOLVABLE_LINKS">
+      >;
+      return (
+        <InfoBox
+          key={item.sys.id}
+          variant={variant}
+          title={title}
+          content={content}
+          buttonText={buttonText}
+          buttonUrl={buttonUrl}
+        />
+      );
     }
     case "timedContent": {
-      const { content, ...window } = item.fields as TimedContentFields & {
-        content?: (ContentItem | undefined)[];
-      };
+      const { startAt, endAt, content } = item.fields as Resolved<
+        Entry<TypeTimedContentSkeleton, "WITHOUT_UNRESOLVABLE_LINKS">
+      >;
       // A wrapper is never "first on the page", even at index 0: its children sit
       // inside the page flow, so they get no navigation padding.
       return (
-        <TimedContent key={item.sys.id} {...window}>
+        <TimedContent key={item.sys.id} startAt={startAt} endAt={endAt}>
           {content && renderBlocks(content, locale, false)}
         </TimedContent>
       );

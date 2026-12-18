@@ -1,8 +1,11 @@
+import type { Entry } from "contentful";
+import type { TypeInfoBoxSkeleton } from "../../../types/contentful";
 import CleverButton from "../CleverButton";
 import ContentfulRichText from "../ContentfulRichText";
-import type { InfoBoxFields, InfoBoxVariant } from "./pendingTypes";
 
-const variantClasses: Record<InfoBoxVariant, string> = {
+type InfoBoxProps = Entry<TypeInfoBoxSkeleton, "WITHOUT_UNRESOLVABLE_LINKS">["fields"];
+
+const variantClasses: Record<InfoBoxProps["variant"], string> = {
   info: "border-vsp-500 bg-vsp-25",
   warning: "border-amber-500 bg-amber-50",
 };
@@ -13,7 +16,7 @@ export default function InfoBox({
   content,
   buttonText,
   buttonUrl,
-}: InfoBoxFields) {
+}: Omit<InfoBoxProps, "internalTitle" | "variant"> & { variant?: InfoBoxProps["variant"] }) {
   const hasButton = buttonText && buttonUrl;
 
   return (
