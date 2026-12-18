@@ -41,6 +41,9 @@ export const getPageById = async (id: string, locale: LOCALE_CODE) => {
   const client = getContentfulClient();
   const entry = await client.withoutUnresolvableLinks.getEntry<TypePageSkeleton>(id, {
     locale: locale,
+    // Same depth as getPage. Blocks can wrap blocks (timedContent), and the default
+    // of 1 would silently drop everything nested inside a wrapper.
+    include: 10,
   });
 
   if (!entry) {

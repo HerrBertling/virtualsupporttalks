@@ -14,6 +14,8 @@ import type { Document } from "@contentful/rich-text-types";
 export type InfoBoxVariant = "info" | "warning";
 
 export type InfoBoxFields = {
+  /** Editor-only label. Not shown on the site. */
+  internalTitle?: string;
   variant?: InfoBoxVariant;
   title?: string;
   content?: Document;
@@ -22,6 +24,8 @@ export type InfoBoxFields = {
 };
 
 export type TimedContentFields = {
+  /** Editor-only label. Not shown on the site. */
+  internalTitle?: string;
   /** ISO 8601 date-time, inclusive. Open start if missing. */
   startAt?: string;
   /** ISO 8601 date-time, exclusive. Open end if missing. */
