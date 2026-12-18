@@ -1,5 +1,194 @@
-@tailwind base;
-@tailwind components;
+/* Only scan app/, as the v3 `content` option did. */
+@import "tailwindcss" source(none);
+@source "../**/*.{js,ts,jsx,tsx}";
+@plugin "@tailwindcss/typography";
+
+/* v4 limits `hover:` to devices that can hover. Keep it applying on touch too. */
+@custom-variant hover (&:hover);
+
+/*
+ * Visual alignment with the Fürstenberg Foundation (fuerstenberg-foundation.de):
+ * their type scale, shape and spacing language, with our colours and — for now —
+ * our existing typefaces. Adopting their face (Dosis) is deferred: it ships no
+ * Cyrillic subset, so the ru/uk locales need a decision first.
+ */
+@theme {
+  --font-sans:
+    "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica", "Arial", sans-serif;
+  --font-headline:
+    "Poppins", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica", "Arial",
+    sans-serif;
+
+  /*
+   * The Foundation's near-black. White on #9cc317 is 2.05:1 and green-700 on
+   * white is 3.0:1 — both fail WCAG AA for button text. Ink on green is 9.1:1.
+   */
+  --color-ink: #001221;
+
+  /* Foundation-style tinted section band, at our hue instead of theirs. */
+  --color-vsp-25: #f9fbf0;
+  --color-vsp-50: #fefefa;
+  --color-vsp-100: #f3fbdb;
+  --color-vsp-200: #dcf292;
+  --color-vsp-300: #c2e944;
+  --color-vsp-400: #aad619;
+  --color-vsp-500: #9cc317;
+  --color-vsp-600: #8db215;
+  --color-vsp-700: #7fa013;
+  --color-vsp-800: #698410;
+  --color-vsp-900: #50640c;
+
+  /* v4 redefined the default palette in oklch. These keep the shades we use unchanged. */
+  --color-gray-200: #e5e7eb;
+  --color-gray-400: #9ca3af;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-orange-300: #fdba74;
+  --color-orange-800: #9a3412;
+  --color-orange-900: #7c2d12;
+  --color-red-600: #dc2626;
+
+  /* Their soft-corner language: 33px on media/panels, 20px on smaller cards. */
+  --radius-card: 20px;
+  --radius-panel: 33px;
+
+  /* They tint shadows with the brand hue rather than using neutral grey. */
+  --shadow-vsp: 0 4px 16px 0 rgba(156, 195, 23, 0.12);
+  --shadow-vsp-lg: 0 8px 32px 0 rgba(156, 195, 23, 0.16);
+
+  --tracking-eyebrow: 3px;
+  --tracking-button: 1px;
+  --tracking-headline: -0.03em;
+
+  /* Foundation heading scale, made fluid so it survives small screens. */
+  --prose-eyebrow: 1rem; /* 16px, uppercase, tracked out */
+  --prose-h1: clamp(2.5rem, 1.6rem + 4.5vw, 4.125rem); /* → 66px */
+  --prose-h2: clamp(2rem, 1.5rem + 2.5vw, 2.625rem); /* → 42px */
+  --prose-h3: clamp(1.25rem, 1.15rem + 0.5vw, 1.375rem); /* → 22px */
+  --prose-body: 1.125rem; /* 18px */
+}
+
+/* Our additions to the typography plugin's `prose` classes. */
+@utility prose {
+  /*
+   * Sizes skip `prose-sm`: v4 sorts this block after the plugin's size classes, so it
+   * would override them. `:where` keeps `lg:prose-xl` able to override.
+   */
+  &:where(:not(.prose-sm)) {
+    font-size: var(--prose-body);
+    line-height: 1.4;
+
+    & :where(h1) {
+      font-size: var(--prose-h1);
+      line-height: 1.15;
+    }
+    & :where(h2) {
+      font-size: var(--prose-h2);
+      line-height: 1.4;
+    }
+    & :where(h3) {
+      font-size: var(--prose-h3);
+      line-height: 1.4;
+    }
+  }
+
+  & :where(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-headline);
+    font-weight: bold;
+  }
+  & :where(h1) {
+    letter-spacing: var(--tracking-headline);
+  }
+  /*
+   * h6 is the Foundation's "eyebrow": a short tracked-out label above a heading.
+   * Editors get it by marking a line as Heading 6 in Contentful — no
+   * content-model change needed.
+   */
+  & :where(h6) {
+    font-size: var(--prose-eyebrow);
+    line-height: 1.4;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-vsp-700);
+    margin-bottom: 0.5em;
+  }
+  & :where(h6 + h1, h6 + h2, h6 + h3) {
+    margin-top: 0;
+  }
+}
+
+@utility prose-lg {
+  font-size: var(--prose-body);
+  line-height: 1.4;
+
+  & :where(h1) {
+    font-size: var(--prose-h1);
+    line-height: 1.15;
+  }
+  & :where(h2) {
+    font-size: var(--prose-h2);
+    line-height: 1.4;
+  }
+  & :where(h3) {
+    font-size: var(--prose-h3);
+    line-height: 1.4;
+  }
+  & :where(h6) {
+    font-size: var(--prose-eyebrow);
+    line-height: 1.4;
+  }
+}
+
+/* The plugin reads its palette from JavaScript, so the overrides above don't reach it. */
+@utility prose-slate {
+  --tw-prose-body: var(--color-slate-700);
+  --tw-prose-headings: var(--color-slate-900);
+  --tw-prose-lead: var(--color-slate-600);
+  --tw-prose-links: var(--color-slate-900);
+  --tw-prose-bold: var(--color-slate-900);
+  --tw-prose-counters: var(--color-slate-500);
+  --tw-prose-bullets: var(--color-slate-300);
+  --tw-prose-hr: var(--color-slate-200);
+  --tw-prose-quotes: var(--color-slate-900);
+  --tw-prose-quote-borders: var(--color-slate-200);
+  --tw-prose-captions: var(--color-slate-500);
+  --tw-prose-code: var(--color-slate-900);
+  --tw-prose-th-borders: var(--color-slate-300);
+  --tw-prose-td-borders: var(--color-slate-200);
+}
+
+@utility prose-white {
+  /* Doubled class: has to win over `prose-slate`, which v4 sorts later. */
+  &.prose-white {
+    --tw-prose-body: var(--color-white);
+    --tw-prose-headings: var(--color-white);
+    --tw-prose-lead: var(--color-white);
+    --tw-prose-links: var(--color-white);
+    --tw-prose-bold: var(--color-white);
+    --tw-prose-counters: var(--color-white);
+    --tw-prose-bullets: var(--color-white);
+    --tw-prose-hr: var(--color-white);
+    --tw-prose-quotes: var(--color-white);
+    --tw-prose-quote-borders: var(--color-white);
+    --tw-prose-captions: var(--color-white);
+    --tw-prose-code: var(--color-white);
+    --tw-prose-pre-code: var(--color-white);
+    --tw-prose-pre-bg: var(--color-white);
+    --tw-prose-th-borders: var(--color-white);
+    --tw-prose-td-borders: var(--color-white);
+
+    & :where(h6) {
+      color: var(--color-white);
+    }
+  }
+}
 
 @font-face {
   font-family: "Roboto";
@@ -38,12 +227,35 @@
     url("/fonts/Poppins-Bold.ttf") format("truetype");
 }
 
-@tailwind utilities;
-
 @layer base {
   body {
     font-size: 1.125rem;
     line-height: 1.4;
+  }
+
+  /* v3 Preflight defaults that v4 changed. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  input:where(:not([type="button"], [type="reset"], [type="submit"])),
+  select,
+  textarea {
+    background-color: field;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 }
 
@@ -57,8 +269,9 @@
       height: clamp(300px, 40vh, 500px);
     }
   }
+}
 
-  .richtext li > p {
-    margin: 0;
-  }
+/* Outside the layers: it has to beat the margins `prose` puts on paragraphs. */
+.richtext li > p {
+  margin: 0;
 }

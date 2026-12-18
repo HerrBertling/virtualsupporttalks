@@ -51,7 +51,7 @@ export default function CoachFilterTag({
       <span
         className={`${
           isHighlighted ? "text-orange-800" : "text-vsp-900"
-        } inline-flex cursor-pointer items-center rounded-full bg-vsp-200 px-4 py-1 text-[1rem] hover:bg-vsp-400 peer-checked:bg-vsp-700 peer-checked:text-white peer-disabled:pointer-events-none peer-disabled:cursor-default peer-disabled:opacity-40`}
+        } inline-flex cursor-pointer items-center rounded-full bg-vsp-200 px-4 py-1 text-[1rem] hover:bg-vsp-400 peer-checked:bg-vsp-700 peer-checked:hover:bg-vsp-700 peer-checked:text-white peer-disabled:pointer-events-none peer-disabled:cursor-default peer-disabled:opacity-40`}
       >
         {isHighlighted && <Lifebuoy classNames="h-4 w-4 mr-2" />}
         <span>{children}</span>
