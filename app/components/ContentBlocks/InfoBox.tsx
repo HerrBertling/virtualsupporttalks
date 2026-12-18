@@ -88,7 +88,8 @@ export default function InfoBox({
           )}
           {/* Trim the prose margins so the text sits centred beside the icon, and hide the
               empty paragraph Contentful's editor leaves at the end of a rich text field. */}
-          <div className="[&_.richtext>:first-child]:mt-0 [&_.richtext>:last-child]:mb-0 [&_.richtext_p:empty]:hidden">
+          {/* List items wrap their text in a paragraph, whose margin doubles the gap. */}
+          <div className="[&_.richtext>:first-child]:mt-0 [&_.richtext>:last-child]:mb-0 [&_.richtext_p:empty]:hidden [&_.richtext_li>p]:my-0 [&_.richtext]:[--tw-prose-bullets:theme(colors.slate.500)]">
             {content && <ContentfulRichText content={content} />}
           </div>
         </div>
