@@ -13,6 +13,7 @@ export type { TypeGenericContent, TypeGenericContentFields, TypeGenericContentSk
 export type { TypeHeaderBlock, TypeHeaderBlockFields, TypeHeaderBlockSkeleton } from "./TypeHeaderBlock";
 export type { TypeImageCollection, TypeImageCollectionFields, TypeImageCollectionSkeleton } from "./TypeImageCollection";
 export type { TypeImageWithLink, TypeImageWithLinkFields, TypeImageWithLinkSkeleton } from "./TypeImageWithLink";
+export type { TypeInfoBox, TypeInfoBoxFields, TypeInfoBoxSkeleton } from "./TypeInfoBox";
 export type { TypeMedia, TypeMediaFields, TypeMediaSkeleton } from "./TypeMedia";
 export type { TypeMutAtlasKarte, TypeMutAtlasKarteFields, TypeMutAtlasKarteSkeleton } from "./TypeMutAtlasKarte";
 export type { TypeNavigation, TypeNavigationFields, TypeNavigationSkeleton } from "./TypeNavigation";
@@ -26,6 +27,7 @@ export type { TypeTag, TypeTagFields, TypeTagSkeleton } from "./TypeTag";
 export type { TypeTeamSection, TypeTeamSectionFields, TypeTeamSectionSkeleton } from "./TypeTeamSection";
 export type { TypeTestimonials, TypeTestimonialsFields, TypeTestimonialsSkeleton } from "./TypeTestimonials";
 export type { TypeTestimonialSection, TypeTestimonialSectionFields, TypeTestimonialSectionSkeleton } from "./TypeTestimonialSection";
+export type { TypeTimedContent, TypeTimedContentFields, TypeTimedContentSkeleton } from "./TypeTimedContent";
 export type { TypeTrackingGa, TypeTrackingGaFields, TypeTrackingGaSkeleton } from "./TypeTrackingGa";
 export type { TypeTwoImages, TypeTwoImagesFields, TypeTwoImagesSkeleton } from "./TypeTwoImages";
 export type { TypeVideoPlayer, TypeVideoPlayerFields, TypeVideoPlayerSkeleton } from "./TypeVideoPlayer";

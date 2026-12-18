@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!!types/generated"]
+    "includes": ["**", "!!types/generated", "!!.claude/skills", "!!.claude/agents"]
   },
   "formatter": {
     "enabled": true,
