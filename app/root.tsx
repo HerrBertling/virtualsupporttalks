@@ -3,13 +3,13 @@ import { useTranslation } from "react-i18next";
 import type { LinksFunction, MetaFunction } from "react-router";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from "react-router";
 import { getSeo } from "~/seo";
+import { type Consent, readConsent } from "~/utils/consent";
 import * as gtag from "~/utils/gtag.client";
 import { canonicalUrl } from "~/utils/siteUrl";
 import type { Route } from "./+types/root";
 import Brevo from "./brevo";
 import BasicCatchBoundary from "./components/BasicErrorBoundary";
 import { CookieBanner } from "./components/CookieBanner";
-import { gdprConsent } from "./cookies";
 import { getLocale, i18nextMiddleware } from "./middleware/i18next";
 import styles from "./styles/app.css?url";
 
@@ -80,22 +80,23 @@ export const Layout = ({ children }: { children: ReactNode }) => {
   );
 };
 
-export async function loader({ request, context }: Route.LoaderArgs) {
+export async function loader({ context }: Route.LoaderArgs) {
   const locale = getLocale(context as Parameters<typeof getLocale>[0]);
-  const cookieHeader = request.headers.get("Cookie");
-  const cookie = (await gdprConsent.parse(cookieHeader)) || {};
-  return { locale, track: cookie.gdprConsent };
+  // Consent is deliberately not read here: pages are cached by the CDN for
+  // all visitors, so it is read in the browser (see utils/consent.ts).
+  return { locale };
 }
 
 export default function App({ loaderData }: Route.ComponentProps) {
-  const { locale, track } = loaderData;
-  const [shouldTrack, setShouldTrack] = useState(false);
+  const { locale } = loaderData;
+  const [consent, setConsent] = useState<Consent | null>(null);
+  const shouldTrack = consent === "accepted";
 
   useChangeLanguage(locale);
 
   useEffect(() => {
-    setShouldTrack(track);
-  }, [track]);
+    setConsent(readConsent());
+  }, []);
 
   useEffect(() => {
     if (shouldTrack) {
@@ -121,7 +122,9 @@ export default function App({ loaderData }: Route.ComponentProps) {
         </>
       )}
 
-      {!shouldTrack && <CookieBanner initialOpen={!shouldTrack} />}
+      {consent === "unset" && (
+        <CookieBanner onDecide={(accepted) => setConsent(accepted ? "accepted" : "declined")} />
+      )}
 
       <Outlet />
     </>
