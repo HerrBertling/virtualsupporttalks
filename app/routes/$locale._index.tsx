@@ -3,6 +3,7 @@ import ContentBlocks from "~/components/ContentBlocks";
 import { getSeoMeta } from "~/seo";
 import { publicCacheHeaders } from "~/utils/cacheHeaders";
 import { getLatestBlogposts, getPageById } from "~/utils/contentful";
+import { entryCacheTags } from "~/utils/entryCacheTags";
 import { assertSupportedLocale } from "~/utils/locales";
 import pageIds from "~/utils/pageIds";
 import type { IBlogpost } from "../../types/contentful";
@@ -39,7 +40,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     { page, locale, latestPosts },
     {
       headers: {
-        "Cache-Tag": `entry:${page.sys.id},collection:blogpost,nav:${locale}`,
+        "Cache-Tag": `${entryCacheTags(page)},collection:blogpost,nav:${locale}`,
       },
     }
   );

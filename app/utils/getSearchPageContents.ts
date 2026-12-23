@@ -8,6 +8,7 @@ import {
   getPageById,
   getTags,
 } from "~/utils/contentful";
+import { entryCacheTags } from "~/utils/entryCacheTags";
 import pageIds from "~/utils/pageIds";
 import type { LOCALE_CODE } from "../../types/contentful";
 import { ensureFound } from "./ensureFound";
@@ -71,7 +72,7 @@ export const getSearchPageContents = async (request: Request, locale: LOCALE_COD
     },
     {
       headers: {
-        "Cache-Tag": `entry:${validPage.sys.id},collection:coach,collection:coachtag,nav:${locale}`,
+        "Cache-Tag": `${entryCacheTags(validPage)},collection:coach,collection:coachtag,nav:${locale}`,
       },
     }
   );
