@@ -74,7 +74,7 @@ export default function InfoBox({
     <aside className="mx-auto w-full max-w-4xl px-4 py-6 md:px-12">
       <div
         role="note"
-        className={`flex flex-wrap items-center gap-x-6 gap-y-4 rounded-panel px-6 py-6 text-ink md:px-8 ${look.surface}`}
+        className={`flex flex-wrap items-center gap-x-6 gap-y-4 rounded-panel px-5 py-6 text-ink sm:px-6 md:px-8 ${look.surface}`}
       >
         <div
           className={`flex h-14 w-14 flex-none items-center justify-center rounded-full ${look.disc}`}
@@ -98,7 +98,7 @@ export default function InfoBox({
           <CleverLink
             to={buttonUrl}
             unstyled
-            className={`font-inherit inline-flex flex-none items-center justify-center rounded-full border-2 px-[28px] py-[13px] tracking-button text-ink no-underline transition-colors duration-300 ${look.button}`}
+            className={`font-inherit inline-flex w-full min-w-0 max-w-full flex-none items-center justify-center rounded-full border-2 px-[28px] py-[13px] text-center tracking-button text-ink no-underline transition-colors duration-300 sm:w-auto ${look.button}`}
           >
             {buttonText}
           </CleverLink>
